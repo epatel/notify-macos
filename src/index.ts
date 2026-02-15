@@ -10,6 +10,8 @@ function notify(
   message: string,
   subtitle?: string,
   sound?: string,
+  appIcon?: string,
+  contentImage?: string,
 ): Promise<void> {
   return new Promise((resolve, reject) => {
     const args = ["-title", title, "-message", message];
@@ -17,6 +19,12 @@ function notify(
       args.push("-subtitle", subtitle);
     }
     args.push("-sound", sound ?? "default");
+    if (appIcon) {
+      args.push("-appIcon", appIcon);
+    }
+    if (contentImage) {
+      args.push("-contentImage", contentImage);
+    }
 
     execFile("terminal-notifier", args, (error) => {
       if (error) {
@@ -46,9 +54,17 @@ server.tool(
       .describe(
         'Optional sound name (e.g. "default", "Basso", "Blow", "Bottle", "Frog", "Funk", "Glass", "Hero", "Morse", "Ping", "Pop", "Purr", "Sosumi", "Submarine", "Tink")',
       ),
+    appIcon: z
+      .string()
+      .optional()
+      .describe("Optional URL or file path to an image to use as the application icon"),
+    contentImage: z
+      .string()
+      .optional()
+      .describe("Optional URL or file path to an image displayed in the notification body"),
   },
-  async ({ title, message, subtitle, sound }) => {
-    await notify(title, message, subtitle, sound);
+  async ({ title, message, subtitle, sound, appIcon, contentImage }) => {
+    await notify(title, message, subtitle, sound, appIcon, contentImage);
     return {
       content: [
         {
