@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(node:*)",
+      "Bash(osascript:*)",
+      "Bash(echo:*)",
+      "Bash(brew list:*)",
+      "Bash(terminal-notifier:*)",
+      "Bash(brew --prefix:*)",
+      "Bash(/opt/homebrew/bin/terminal-notifier:*)",
+      "mcp__notify-macos__notify"
+    ]
+  }
+}
